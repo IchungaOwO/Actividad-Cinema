@@ -1,0 +1,32 @@
+<!-- Página de películas en tendencia -->
+<div class="flex">
+  <!-- Contenido principal -->
+  <div class="flex-1">
+    <!-- Encabezado de la página -->
+    <div class="p-8">
+      <h1 class="text-4xl font-bold mb-2">🎬 Películas en Tendencia</h1>
+      <p>Descubre las películas que están marcando tendencia actualmente</p>
+    </div>
+
+
+    <!-- Contenedor del grid -->
+    <div class="px-8 pb-8">
+      <!-- Estado de carga -->
+      @if (isLoading()) {
+        <div class="flex justify-center flex-col items-center h-full py-12">
+          <span class="loading loading-spinner loading-xl text-secondary"></span>
+          <p class="mt-4">Cargando películas...</p>
+        </div>
+      }
+
+      <!-- Grid de películas -->
+      @if (!isLoading() && movies().length > 0) {
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          @for (movie of movies(); track movie.id) {
+            <cinema-movie-card [movie]="movie" [routerLink]="['/cinema/movie', movie.id]"></cinema-movie-card>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

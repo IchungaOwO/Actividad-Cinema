@@ -1,0 +1,10 @@
+<div class="flex flex-wrap gap-2 my-4">
+  <button 
+    *ngFor="let genre of genres"
+    (click)="selectGenre(genre.id)"
+    [class.bg-primary]="selectedGenreId === genre.id"
+    class="btn btn-sm btn-outline"
+  >
+    {{ genre.name }}
+  </button>
+</div>
